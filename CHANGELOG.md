@@ -2,6 +2,17 @@
 
 All notable FinSight changes are documented here.
 
+## [0.5.0] - Unreleased
+
+### Provider integrations
+- Add working Gemini, AIMLAPI, and BazaarLink AI adapters to the provider registry and research router.
+- Analyze retrieved evidence only; surface citations only when they resolve to source URLs returned by the news adapter.
+- Fall through to the next enabled AI provider when a key, model, quota, or upstream request fails.
+- Add Tavily web search, a full Search page, and local-only suggestions while typing.
+- Add a Landing or Overview startup preference in Settings.
+- Add authenticated connection checks for every provider and mocked provider-contract plus browser-smoke coverage.
+- Send NewsAPI keys in the request header and apply bounded timeouts to connection checks.
+
 ## [0.4.0] - Unreleased
 
 ### Performance and reliability

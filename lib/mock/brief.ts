@@ -1,6 +1,6 @@
 /**
  * MOCK daily market brief content — demo copy for the Overview dashboard.
- * Real AI-generated briefs arrive in v0.4.
+ * AI analysis is available in Research; this daily brief remains static demo content.
  */
 
 export const MOCK_DAILY_BRIEF = {
@@ -11,7 +11,7 @@ export const MOCK_DAILY_BRIEF = {
     "Demo: In India, financials outperform after policy hold; IT is steady with currency support.",
   ],
   editorNote:
-    "Authored demo brief rendered from mock data. AI summarization and live source links arrive in v0.4.",
+    "Static demo brief. Use News and Research for live headlines and source-grounded analysis.",
   stocksInFocus: ["NVDA", "TSLA", "RELIANCE", "HDFCBANK", "META"],
   whatToWatch: [
     { time: "09:30 ET", label: "US equity open", detail: "Futures point to a modestly higher start." },

@@ -166,8 +166,8 @@ export default function AlertsPage() {
       <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-border bg-surface px-4 py-3">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" aria-hidden />
         <p className="text-xs leading-relaxed text-muted">
-          v0.1 stores and manages rules locally. Evaluation, browser notifications, and
-          earnings/filing alerts arrive in <span className="text-secondary">v0.7</span>. Current
+          Alert rules are stored locally. Automatic evaluation and browser notifications are not available yet.
+          Earnings and filing alerts depend on data sources that are not available yet. Current
           prices shown below are demo data.
         </p>
       </div>

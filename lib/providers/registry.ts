@@ -11,6 +11,8 @@ import type {
   Quote,
 } from "@/lib/market-data/types";
 import type { NewsProvider } from "@/lib/news/types";
+import type { AIProviderAdapter } from "@/lib/ai/types";
+import type { SearchProviderAdapter } from "@/lib/search/types";
 import type { ProviderDescriptor, ProviderKind } from "@/lib/providers/types";
 
 interface Fallbacks {
@@ -22,6 +24,8 @@ class ProviderRegistry {
   private descriptors = new Map<string, ProviderDescriptor>();
   private marketAdapters = new Map<string, MarketDataProvider>();
   private newsAdapters = new Map<string, NewsProvider>();
+  private aiAdapters = new Map<string, AIProviderAdapter>();
+  private searchAdapters = new Map<string, SearchProviderAdapter>();
   private fallbacks: Fallbacks = {};
 
   /* ---- descriptors (BYOK metadata shown in Settings) ---- */
@@ -49,6 +53,14 @@ class ProviderRegistry {
     this.newsAdapters.set(adapter.id, adapter);
   }
 
+  registerAIAdapter(adapter: AIProviderAdapter): void {
+    this.aiAdapters.set(adapter.id, adapter);
+  }
+
+  registerSearchAdapter(adapter: SearchProviderAdapter): void {
+    this.searchAdapters.set(adapter.id, adapter);
+  }
+
   /** Live adapters only — the mock adapter is never in this list. */
   listMarketAdapters(): MarketDataProvider[] {
     return Array.from(this.marketAdapters.values());
@@ -56,6 +68,14 @@ class ProviderRegistry {
 
   listNewsAdapters(): NewsProvider[] {
     return Array.from(this.newsAdapters.values());
+  }
+
+  listAIAdapters(): AIProviderAdapter[] {
+    return Array.from(this.aiAdapters.values());
+  }
+
+  listSearchAdapters(): SearchProviderAdapter[] {
+    return Array.from(this.searchAdapters.values());
   }
 
   /* ---- mock/demo fallbacks (spec §23: last step before "unavailable") ---- */

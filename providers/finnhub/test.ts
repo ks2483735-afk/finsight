@@ -1,5 +1,6 @@
 import { getSecret } from "@/lib/database/repos/settings";
 import { envKey } from "@/lib/providers/config";
+import { fetchWithTimeout } from "@/lib/providers/fetch-with-timeout";
 
 export async function testFinnhubConnection(): Promise<string> {
   const key = envKey({
@@ -13,7 +14,7 @@ export async function testFinnhubConnection(): Promise<string> {
   url.searchParams.set("symbol", "AAPL");
   url.searchParams.set("token", key);
 
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetchWithTimeout(url, { cache: "no-store" });
   if (!response.ok) throw new Error(`Finnhub returned HTTP ${response.status}.`);
   const data = (await response.json()) as { c?: number };
   if (typeof data.c !== "number") throw new Error("Finnhub returned no usable quote.");

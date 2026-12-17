@@ -27,12 +27,14 @@ export const newsApiProvider: NewsProvider = {
 
   async getStories(query = {}): Promise<NewsStory[]> {
     const url = new URL(BASE_URL + "/top-headlines");
-    url.searchParams.set("apiKey", apiKey());
     url.searchParams.set("pageSize", String(Math.min(query.limit ?? 20, 50)));
     url.searchParams.set("category", categoryFor(query));
     url.searchParams.set("country", query.category === "India" ? "in" : "us");
 
-    const response = await fetchWithTimeout(url, { cache: "no-store" }, 3500);
+    const response = await fetchWithTimeout(url, {
+      headers: { "X-Api-Key": apiKey() },
+      cache: "no-store",
+    }, 3500);
     if (!response.ok) throw new Error("NewsAPI HTTP " + response.status);
     const json = (await response.json()) as {
       status?: string;

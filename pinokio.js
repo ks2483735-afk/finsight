@@ -1,7 +1,7 @@
 module.exports = {
   version: "7.0",
   title: "FinSight",
-  description: "Open-source, local-first finance research for market data, company context, and news. Bring your own provider keys; demo fallback data stays clearly labeled.",
+  description: "Open-source, local-first finance research terminal with live market, news, AI, and web-search providers. Bring your own keys; demo fallbacks stay clearly labeled.",
   menu: async (kernel, info) => {
     const installed = info.exists("node_modules");
     const running = {

@@ -35,7 +35,7 @@ function ResearchHero() {
     <div className="mx-auto max-w-3xl py-10 sm:py-16">
       <div className="flex justify-center">
         <Badge variant="accent" className="uppercase tracking-wider">
-          Research pipeline · v0.1
+          Research pipeline
         </Badge>
       </div>
       <h1 className="mt-5 text-center text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -67,7 +67,7 @@ function ResearchHero() {
         {[
           { icon: Database, label: "1 · Retrieve evidence", hint: "market · news · filings" },
           { icon: ClipboardList, label: "2 · Show the pipeline", hint: "step-by-step status" },
-          { icon: BrainCircuit, label: "3 · AI interpretation", hint: "AI adapter planned for v0.5" },
+          { icon: BrainCircuit, label: "3 · AI interpretation", hint: "Gemini · AIMLAPI · BazaarLink" },
         ].map((step) => (
           <div
             key={step.label}
@@ -241,11 +241,32 @@ function ResearchResults({ query }: { query: string }) {
             <Card>
               <CardContent className="text-sm leading-relaxed text-foreground">
                 {data.ai.answer}
+                {!!data.ai.citations?.length && (
+                  <div className="mt-4 border-t border-border pt-3">
+                    <div className="mb-2 text-2xs font-medium uppercase tracking-wider text-faint">
+                      Sources
+                    </div>
+                    <ul className="space-y-1.5">
+                      {data.ai.citations.map((citation) => (
+                        <li key={citation.url}>
+                          <a
+                            href={citation.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="text-xs text-accent underline-offset-2 hover:underline"
+                          >
+                            {citation.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </CardContent>
             </Card>
           ) : (
             <UnavailableState
-              title="AI interpretation is not available yet"
+              title="AI interpretation is unavailable"
               description={data.ai.message}
               actionLabel="Configure a provider"
               actionHref="/settings"
@@ -304,7 +325,7 @@ function ResearchResults({ query }: { query: string }) {
         {data.quotes.length === 0 && data.stories.length === 0 && (
           <EmptyState
             title="No evidence matched"
-            description="The demo universe has no data for this query yet. Live providers arrive in v0.2."
+            description="No evidence matched this query. Try a supported ticker, or configure market and news providers in Settings."
           />
         )}
       </div>

@@ -19,7 +19,6 @@ export async function GET() {
       configured: getKeyStatus(descriptor).configured,
       enabled: isProviderEnabled(descriptor.id),
       adapterImplemented: descriptor.adapterImplemented,
-      plannedIn: descriptor.plannedIn,
     }));
 
     const liveMarketData = providers.some(
@@ -27,6 +26,12 @@ export async function GET() {
     );
     const liveNews = providers.some(
       (provider) => provider.kind === "news" && provider.adapterImplemented && provider.configured && provider.enabled,
+    );
+    const liveAI = providers.some(
+      (provider) => provider.kind === "ai" && provider.adapterImplemented && provider.configured && provider.enabled,
+    );
+    const liveSearch = providers.some(
+      (provider) => provider.kind === "search" && provider.adapterImplemented && provider.configured && provider.enabled,
     );
     const mode = liveMarketData && liveNews ? "live" : liveMarketData || liveNews ? "mixed" : "demo";
 
@@ -37,6 +42,8 @@ export async function GET() {
       providers,
       liveMarketData,
       liveNews,
+      liveAI,
+      liveSearch,
       asOf: new Date().toISOString(),
     });
   } catch (err) {

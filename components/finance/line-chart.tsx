@@ -28,7 +28,7 @@ const LABEL_GUTTER = 58;
 /**
  * Clean line/area chart for panel views: subtle grid, right value axis,
  * bottom time axis. Axis labels are HTML (never distorted by scaling);
- * the SVG stretches uniformly. Static by design — no hover effects in v0.1.
+ * the SVG stretches uniformly. Static by design — no hover effects.
  */
 export function LineChart({
   data,

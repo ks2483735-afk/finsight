@@ -420,7 +420,7 @@ export default function ScreenerPage() {
 
           <p className="mt-3 text-2xs text-faint">
             All conditions run as deterministic code over demo data. Natural-language parsing
-            is regex-based in v0.1; AI-assisted filtering arrives later.
+            Filters are parsed deterministically. Use Research for AI-assisted analysis of a security or market question.
           </p>
         </div>
       </div>

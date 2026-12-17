@@ -1,6 +1,6 @@
 import type { ProviderDescriptor } from "@/lib/providers/types";
 
-/** Finnhub — descriptor only. The real adapter ships in v0.2. */
+/** Finnhub provider descriptor. */
 export const finnhubDescriptor: ProviderDescriptor = {
   id: "finnhub",
   name: "Finnhub",

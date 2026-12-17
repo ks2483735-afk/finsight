@@ -1,6 +1,6 @@
 import type { ProviderDescriptor } from "@/lib/providers/types";
 
-/** AIMLAPI — descriptor only. The real adapter ships in v0.5. */
+/** AIMLAPI — OpenAI-compatible chat-completions adapter. */
 export const aimlapiDescriptor: ProviderDescriptor = {
   id: "aimlapi",
   name: "AIMLAPI",
@@ -8,8 +8,8 @@ export const aimlapiDescriptor: ProviderDescriptor = {
   envVar: "AIMLAPI_API_KEY",
   docsUrl: "https://docs.aimlapi.com",
   keyUrl: "https://aimlapi.com",
-  adapterImplemented: false,
+  adapterImplemented: true,
   plannedIn: "v0.5",
   description:
-    "OpenAI-compatible API gateway with access to a broad model catalog.",
+    "Grounded financial research through AIMLAPI's chat-completions endpoint.",
 };
