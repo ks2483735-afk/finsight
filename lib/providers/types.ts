@@ -7,7 +7,7 @@
  * UI code.
  */
 
-export type ProviderKind = "market-data" | "ai" | "news";
+export type ProviderKind = "market-data" | "ai" | "news" | "search";
 
 /** Where a provider's API key currently comes from. */
 export type KeySource = "none" | "env" | "stored";

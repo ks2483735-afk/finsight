@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { LogoMark } from "@/components/layout/sidebar";
 import { MarketPreview } from "@/components/finance/market-preview";
+import { StartupRoute } from "@/components/layout/startup-route";
 import { APP_VERSION } from "@/lib/nav";
 
 const FEATURES = [
@@ -56,13 +57,14 @@ const ARCHITECTURE = [
   },
   {
     layer: "Provider adapters",
-    nodes: ["MarketDataProvider A/B/C", "AIProvider Gemini/AIMLAPI/BazaarLink", "NewsProvider API/RSS"],
+    nodes: ["Market data · Finnhub/Alpha Vantage", "AI · Gemini/AIMLAPI/BazaarLink", "News · NewsAPI/RSS", "Search · Tavily"],
   },
 ];
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <StartupRoute />
       {/* ---------------------------------------------------------------- nav */}
       <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
@@ -102,7 +104,7 @@ export default function LandingPage() {
         <div className="relative mx-auto max-w-6xl px-5 py-20 sm:py-24">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex h-5 items-center rounded border border-accent-border bg-accent-soft px-1.5 text-2xs font-medium uppercase tracking-wider text-accent">
-              v{APP_VERSION} · Performance & reliability
+              v{APP_VERSION} · Sourced AI research & provider search
             </span>
             <span className="text-2xs text-faint">Open source · MIT · Local-first · BYOK</span>
           </div>
@@ -114,7 +116,7 @@ export default function LandingPage() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-secondary sm:text-lg">
-            Explore market and news evidence, inspect where each data point comes from, and build a clearer research picture. Your keys, your machine, your data — with provider adapters that never lock you in. AI-generated interpretation remains on the roadmap.
+            Explore market and news evidence, inspect where each data point comes from, and build a clearer research picture. Your keys, your machine, your data — with provider adapters that never lock you in. Configure Gemini, AIMLAPI, or BazaarLink for sourced AI analysis.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -225,7 +227,7 @@ export default function LandingPage() {
               FinSight runs on a laptop. Clone, install, and start — it works with{" "}
               <span className="text-foreground">zero keys</span> in demo mode. Add provider
               keys later in <span className="text-foreground">Settings → Providers</span> to
-              unlock supported live market data and news. AI interpretation is planned for a future release.
+              unlock supported live market data, news, and AI analysis from Gemini, AIMLAPI, or BazaarLink.
             </p>
             <Link
               href="/overview"

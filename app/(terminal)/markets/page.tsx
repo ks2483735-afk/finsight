@@ -153,7 +153,7 @@ export default function MarketsPage() {
         />
         <div className="flex items-center gap-1.5">
           {FUTURE_ASSETS.map((label) => (
-            <Tooltip key={label} label={`Arrives with live providers (v0.2+)`}>
+            <Tooltip key={label} label={`Live ${label.toLowerCase()} feeds are not supported yet`}>
               <span className="inline-flex h-7 cursor-not-allowed items-center rounded-md border border-border px-2.5 text-xs text-faint opacity-60">
                 {label}
               </span>

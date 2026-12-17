@@ -279,7 +279,7 @@ export default function OverviewPage() {
                 ))}
               </div>
             ) : (
-              <EmptyState title="No stories yet" description="News providers arrive in v0.4." />
+              <EmptyState title="No stories yet" description="Configure NewsAPI or a public RSS feed in Settings to load headlines." />
             )}
           </CardContent>
         </Card>

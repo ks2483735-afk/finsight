@@ -41,7 +41,7 @@ export function Badge({ variant = "neutral", className, children, ...props }: Ba
 }
 
 /**
- * The single most important badge in v0.1: every mock/demo payload wears it
+ * Every mock/demo payload carries this badge so fixture data stays explicit.
  * so fabricated data can never be mistaken for live market data.
  */
 export function MockBadge({ className }: { className?: string }) {

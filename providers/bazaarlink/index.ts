@@ -1,6 +1,6 @@
 import type { ProviderDescriptor } from "@/lib/providers/types";
 
-/** BazaarLink — descriptor only. The real adapter ships in v0.5. */
+/** BazaarLink — OpenAI-compatible chat-completions adapter. */
 export const bazaarlinkDescriptor: ProviderDescriptor = {
   id: "bazaarlink",
   name: "BazaarLink",
@@ -8,8 +8,8 @@ export const bazaarlinkDescriptor: ProviderDescriptor = {
   envVar: "BAZAARLINK_API_KEY",
   docsUrl: "https://bazaarlink.ai/en/docs",
   keyUrl: "https://bazaarlink.ai/free",
-  adapterImplemented: false,
+  adapterImplemented: true,
   plannedIn: "v0.5",
   description:
-    "OpenAI-compatible gateway to hundreds of models (incl. a free tier).",
+    "Grounded financial research through BazaarLink's OpenAI-compatible API.",
 };

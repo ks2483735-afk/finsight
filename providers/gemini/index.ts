@@ -1,6 +1,6 @@
 import type { ProviderDescriptor } from "@/lib/providers/types";
 
-/** Google Gemini — descriptor only. The real adapter ships in v0.5. */
+/** Google Gemini — direct Gemini API adapter. */
 export const geminiDescriptor: ProviderDescriptor = {
   id: "gemini",
   name: "Google Gemini",
@@ -8,7 +8,7 @@ export const geminiDescriptor: ProviderDescriptor = {
   envVar: "GEMINI_API_KEY",
   docsUrl: "https://ai.google.dev/gemini-api/docs",
   keyUrl: "https://aistudio.google.com/apikey",
-  adapterImplemented: false,
+  adapterImplemented: true,
   plannedIn: "v0.5",
-  description: "Google's Gemini models, reached through the FinSight AI Router.",
+  description: "Grounded financial research through Google's Gemini API.",
 };

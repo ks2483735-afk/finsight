@@ -88,7 +88,7 @@ export default function NewsPage() {
         <EmptyState
           icon={Newspaper}
           title={`No ${category} stories right now`}
-          description="Demo story set is small. Live feeds with category coverage arrive in v0.4."
+          description="No stories are available for this category. Check the provider status in Settings or choose another category."
           action={{ label: "Show all stories", onClick: () => setCategory("All") }}
         />
       ) : (
@@ -103,8 +103,7 @@ export default function NewsPage() {
       )}
 
       <p className="mt-5 text-2xs text-faint">
-        Demo headlines and summaries — fabricated for UI development, never real journalism.
-        Source links point to publisher homepages. Story deduplication + AI summaries arrive in v0.4.
+        Demo headlines are synthetic and labeled. Live stories link to their publishers; AI summaries and cross-source clustering are not available.
       </p>
     </div>
   );

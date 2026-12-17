@@ -14,6 +14,19 @@ export function envKey(descriptor: ProviderDescriptor): string | null {
   return value && value.trim() ? value.trim() : null;
 }
 
+/** Resolve a server-only provider key from environment first, then local storage. */
+export function providerApiKey(descriptor: ProviderDescriptor): string | null {
+  const configured = envKey(descriptor);
+  if (configured) return configured;
+  if (!descriptor.envVar) return null;
+  try {
+    const secret = getSecret(descriptor.envVar);
+    return secret?.trim() || null;
+  } catch {
+    return null;
+  }
+}
+
 export interface KeyStatus {
   configured: boolean;
   source: KeySource;

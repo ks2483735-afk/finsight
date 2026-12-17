@@ -1,6 +1,6 @@
 import type { ProviderDescriptor } from "@/lib/providers/types";
 
-/** Alpha Vantage — descriptor only. The real adapter ships in v0.2. */
+/** Alpha Vantage provider descriptor. */
 export const alphaVantageDescriptor: ProviderDescriptor = {
   id: "alphavantage",
   name: "Alpha Vantage",

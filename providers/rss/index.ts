@@ -2,7 +2,7 @@ import type { ProviderDescriptor } from "@/lib/providers/types";
 
 /**
  * Public RSS / no-key sources — the zero-key path of spec §24.
- * No API key required; adapter is enabled as a zero-key fallback in v0.2.
+ * No API key required; adapter is enabled as a zero-key fallback.
  */
 export const rssDescriptor: ProviderDescriptor = {
   id: "rss-public",
