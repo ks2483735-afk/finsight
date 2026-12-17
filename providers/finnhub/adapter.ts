@@ -214,4 +214,5 @@ export const finnhubProvider: MarketDataProvider = {
   },
 
   getFundamentals: fundamentals,
+  getHistory: history,
 };

@@ -6,6 +6,7 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Bell,
+  BrainCircuit,
   Building2,
   Calculator,
   Filter,
@@ -36,7 +37,8 @@ export const NAV_GROUPS: NavGroup[] = [
     group: "Terminal",
     items: [
       { label: "Overview", href: "/overview", icon: LayoutGrid, hint: "Dashboard, brief, movers" },
-      { label: "Research", href: "/research", icon: Search, hint: "Ask a financial question" },
+      { label: "Search", href: "/search", icon: Search, hint: "Companies, headlines, web" },
+      { label: "Research", href: "/research", icon: BrainCircuit, hint: "Ask a financial question" },
       { label: "Markets", href: "/markets", icon: LineChart, hint: "Indices, quotes, movers" },
       { label: "Companies", href: "/companies", icon: Building2, hint: "Directory & metrics" },
       { label: "News", href: "/news", icon: Newspaper, hint: "Clustered market stories" },
@@ -63,4 +65,4 @@ export const NAV_GROUPS: NavGroup[] = [
 export const ALL_NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
 
 /** Current FinSight application version, shared by Settings and the status API. */
-export const APP_VERSION = "0.4.0";
+export const APP_VERSION = "0.5.0";

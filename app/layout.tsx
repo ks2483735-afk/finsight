@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     template: "%s · FinSight",
   },
   description:
-    "FinSight is a local-first, BYOK finance research terminal for market data, news, and evidence-based research. AI-generated financial interpretation is planned.",
+    "FinSight is a local-first, BYOK finance research terminal for market data, news, and evidence-based AI research through Gemini, AIMLAPI, or BazaarLink.",
   applicationName: "FinSight",
   keywords: [
     "finance",

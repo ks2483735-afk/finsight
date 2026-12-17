@@ -8,7 +8,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import { useRouter } from "next/navigation";
-import { CornerDownLeft, FileText, Loader2, Newspaper, Search } from "lucide-react";
+import { CornerDownLeft, FileText, Globe2, Loader2, Newspaper, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatPercent, formatPrice } from "@/lib/format";
 import { fetchJson } from "@/lib/hooks/use-async-data";
@@ -30,9 +30,10 @@ interface Indexed<T> {
 }
 
 /**
- * The global financial research search (spec: launches the research
- * experience, not a plain text search).
- *   Enter        → /research?q=…  (research pipeline)
+ * Global search uses local suggestions while typing and runs explicit web
+ * search only after a full Search-page submission.
+ *   Header Enter → /search?q=…    (terminal + web results)
+ *   Hero Enter   → /research?q=…  (research pipeline)
  *   Click result → company / news / page
  *   /            → focus (app-wide shortcut)
  */
@@ -127,6 +128,16 @@ export function GlobalSearch({
     router.push(`/research?q=${encodeURIComponent(trimmed)}`);
   };
 
+  const goSearch = (q: string) => {
+    const trimmed = q.trim();
+    if (!trimmed) return;
+    setOpen(false);
+    onNavigate?.();
+    router.push(`/search?q=${encodeURIComponent(trimmed)}`);
+  };
+
+  const submitQuery = (q: string) => isHero ? goResearch(q) : goSearch(q);
+
   const onKeyDown = (e: ReactKeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Escape") {
       setOpen(false);
@@ -134,7 +145,7 @@ export function GlobalSearch({
       return;
     }
     if (!showPanel || sections.flat.length === 0) {
-      if (e.key === "Enter") goResearch(query);
+      if (e.key === "Enter") submitQuery(query);
       return;
     }
     if (e.key === "ArrowDown") {
@@ -151,7 +162,7 @@ export function GlobalSearch({
         onNavigate?.();
         router.push(target.href);
       } else {
-        goResearch(query);
+        submitQuery(query);
       }
     }
   };
@@ -197,7 +208,7 @@ export function GlobalSearch({
           placeholder={
             isHero
               ? 'Ask anything — "Why is NVDA down today?"'
-              : "Search tickers, companies, news…"
+              : "Search companies, news, and the web…"
           }
           aria-label="Global financial research search"
           className={cn(
@@ -209,7 +220,7 @@ export function GlobalSearch({
         {!isHero && !loading && hasQuery && (
           <span className="hidden shrink-0 items-center gap-1 text-2xs text-faint sm:flex">
             <CornerDownLeft className="h-3 w-3" aria-hidden />
-            research
+            search all sources
           </span>
         )}
         {!isHero && !hasQuery && (
@@ -229,7 +240,7 @@ export function GlobalSearch({
           {loading && !results && (
             <div className="flex items-center gap-2 px-3.5 py-3 text-xs text-muted">
               <Loader2 className="fs-spinner h-3.5 w-3.5" aria-hidden />
-              Searching the demo universe…
+              Searching companies and headlines…
             </div>
           )}
 
@@ -239,12 +250,12 @@ export function GlobalSearch({
             <button
               type="button"
               onMouseDown={(e) => e.preventDefault()}
-              onClick={() => goResearch(query)}
+              onClick={() => submitQuery(query)}
               className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-left text-xs text-secondary transition-colors hover:bg-elevated"
             >
               <span className="truncate">No direct matches for “{query.trim()}”</span>
               <span className="flex shrink-0 items-center gap-1 text-2xs text-accent">
-                Research anyway
+                {isHero ? "Research anyway" : "Search all sources"}
                 <CornerDownLeft className="h-3 w-3" aria-hidden />
               </span>
             </button>
@@ -354,8 +365,18 @@ export function GlobalSearch({
             </div>
           )}
 
+          <button
+            type="button"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => goSearch(query)}
+            className="flex w-full items-center gap-2 border-t border-border px-3.5 py-2.5 text-left text-xs text-secondary transition-colors hover:bg-elevated"
+          >
+            <Globe2 className="h-3.5 w-3.5 text-accent" aria-hidden />
+            <span className="truncate">Search all sources for “{query.trim()}”</span>
+            <span className="ml-auto shrink-0 text-2xs text-faint">web + terminal</span>
+          </button>
           <div className="flex items-center justify-between gap-3 border-t border-border bg-surface px-3.5 py-2 text-2xs text-faint">
-            <span>Enter to run research</span>
+            <span>{isHero ? "Enter to run research" : "Enter to search all sources"}</span>
             <span>↑↓ to navigate</span>
           </div>
         </div>

@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * GET /api/market/quotes?symbols=AAPL,MSFT   → specific symbols
- * GET /api/market/quotes?all=1               → full demo universe
+ * GET /api/market/quotes?all=1               → full demo universe (bulk live quotes are not supported)
  */
 export async function GET(req: Request) {
   try {

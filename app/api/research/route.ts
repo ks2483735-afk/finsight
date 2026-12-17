@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 /**
  * GET /api/research?q=why%20is%20nvda%20up
  *
- * Returns evidence collected through internal services plus an honest AI
- * status. No model call is made yet; the first AI adapter is planned for v0.5.
+ * Returns evidence collected through internal services and a separate AI
+ * interpretation when an enabled provider is configured.
  */
 export async function GET(req: Request) {
   try {

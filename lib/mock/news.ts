@@ -4,7 +4,7 @@
  * ⚠️ NOT real journalism. Headlines and summaries are fabricated demo data.
  * Source links point to publisher homepages, never invented article URLs.
  * Everything rendered from here is labeled "MOCK" and carries isMock = true.
- * Real RSS/API ingestion arrives with v0.4 (News Intelligence).
+ * Live RSS and NewsAPI adapters are registered; this module is the demo fallback.
  */
 
 import type { NewsStory } from "@/lib/news/types";

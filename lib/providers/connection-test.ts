@@ -1,5 +1,4 @@
-import { getKeyStatus, isProviderEnabled, envKey } from "@/lib/providers/config";
-import { getSecret } from "@/lib/database/repos/settings";
+import { getKeyStatus, isProviderEnabled, providerApiKey } from "@/lib/providers/config";
 import { getRegistry } from "@/lib/providers/registry";
 import { initializeProviders } from "@/providers";
 import { testAlphaVantageConnection } from "@/providers/alphavantage/test";
@@ -11,136 +10,74 @@ requestSent: boolean;
 message: string;
 }
 
-export async function buildTestResult(
-id: string,
-): Promise<TestResult | null> {
-initializeProviders();
+export async function buildTestResult(id: string): Promise<TestResult | null> {
+  initializeProviders();
+  const registry = getRegistry();
+  const descriptor = registry.getDescriptor(id);
+  if (!descriptor) return null;
 
-const descriptor = getRegistry().getDescriptor(id);
-if (!descriptor) return null;
-
-if (!descriptor.envVar) {
-if (!isProviderEnabled(descriptor.id)) {
-return {
-ok: false,
-requestSent: false,
-message: `${descriptor.name} is disabled. Enable it to use this provider.`,
-};
-}
-
-
-return {
-  ok: true,
-  requestSent: false,
-  message: "No API key required — this source is available in zero-key mode.",
-};
-
-
-}
-
-const keyStatus = getKeyStatus(descriptor);
-
-if (!keyStatus.configured) {
-return {
-ok: false,
-requestSent: false,
-message: `No key configured. Add your ${descriptor.name} API key first.`,
-};
-}
-
-if (!isProviderEnabled(descriptor.id)) {
-return {
-ok: false,
-requestSent: false,
-message: `${descriptor.name} is disabled. Enable it to use this provider.`,
-};
-}
-
-if (!descriptor.adapterImplemented) {
-return {
-ok: true,
-requestSent: false,
-message: `Key detected, but live connection testing is not implemented yet. No request was sent.`,
-};
-}
-
-try {
-if (id === "alphavantage") {
-const message = await testAlphaVantageConnection();
-return { ok: true, requestSent: true, message };
-}
-
-if (id === "finnhub") {
-  const message = await testFinnhubConnection();
-  return { ok: true, requestSent: true, message };
-}
-
-if (id === "newsapi") {
-  const key =
-    envKey({
-      id: descriptor.id,
-      name: descriptor.name,
-      kind: descriptor.kind,
-      envVar: descriptor.envVar,
-      docsUrl: descriptor.docsUrl,
-      keyUrl: descriptor.keyUrl,
-      adapterImplemented: descriptor.adapterImplemented,
-      plannedIn: descriptor.plannedIn,
-      description: descriptor.description,
-    }) ?? (await getSecret(descriptor.envVar));
-
-  if (!key) {
+  if (!isProviderEnabled(id)) {
     return {
       ok: false,
       requestSent: false,
-      message: "NewsAPI key is not configured.",
+      message: `${descriptor.name} is disabled. Enable it to use this provider.`,
     };
   }
 
-  const url = new URL("https://newsapi.org/v2/top-headlines");
-  url.searchParams.set("country", "us");
-  url.searchParams.set("pageSize", "1");
-  url.searchParams.set("apiKey", key);
-
-  const response = await fetch(url, { cache: "no-store" });
-  const data = (await response.json()) as {
-    status?: string;
-    code?: string;
-    message?: string;
-  };
-
-  if (!response.ok || data.status !== "ok") {
+  if (descriptor.envVar && !getKeyStatus(descriptor).configured) {
     return {
       ok: false,
-      requestSent: true,
-      message: `NewsAPI test failed: ${data.message || data.code || `HTTP ${response.status}`}.`,
+      requestSent: false,
+      message: `No key configured. Add your ${descriptor.name} API key first.`,
     };
   }
 
-  return {
-    ok: true,
-    requestSent: true,
-    message: "Connection successful. NewsAPI accepted the key.",
-  };
-}
+  if (!descriptor.adapterImplemented) {
+    return {
+      ok: false,
+      requestSent: false,
+      message: `${descriptor.name} does not have a live adapter yet. No request was sent.`,
+    };
+  }
 
-return {
-  ok: false,
-  requestSent: false,
-  message: `No live connection test is implemented for ${descriptor.name}.`,
-};
+  try {
+    if (id === "alphavantage") {
+      return { ok: true, requestSent: true, message: await testAlphaVantageConnection() };
+    }
+    if (id === "finnhub") {
+      return { ok: true, requestSent: true, message: await testFinnhubConnection() };
+    }
+    if (id === "newsapi") {
+      const stories = await registry.listNewsAdapters().find((adapter) => adapter.id === id)?.getStories({ limit: 1 });
+      if (!stories?.length) throw new Error("NewsAPI returned no usable headlines.");
+      return { ok: true, requestSent: true, message: "Connection successful. NewsAPI returned a live headline." };
+    }
+    if (id === "rss-public") {
+      const stories = await registry.listNewsAdapters().find((adapter) => adapter.id === id)?.getStories({ limit: 1 });
+      if (!stories?.length) throw new Error("The public RSS feed returned no usable stories.");
+      return { ok: true, requestSent: true, message: "Connection successful. A public RSS feed returned a live story." };
+    }
 
+    const searchAdapter = registry.listSearchAdapters().find((adapter) => adapter.id === id);
+    if (searchAdapter) {
+      await searchAdapter.testConnection();
+      return { ok: true, requestSent: true, message: `Connection successful. ${descriptor.name} returned a web search response.` };
+    }
 
-} catch (error) {
-return {
-ok: false,
-requestSent: true,
-message:
-error instanceof Error
-? error.message
-: "Connection test failed.",
-};
-}
+    const aiAdapter = registry.listAIAdapters().find((adapter) => adapter.id === id);
+    if (aiAdapter) {
+      await aiAdapter.testConnection();
+      return { ok: true, requestSent: true, message: `Connection successful. ${descriptor.name} returned an AI response.` };
+    }
+
+    return { ok: false, requestSent: false, message: `No connection test is available for ${descriptor.name}.` };
+  } catch (error) {
+    const key = providerApiKey(descriptor);
+    let message = error instanceof Error ? error.message : "Connection test failed.";
+    if (key) message = message.replaceAll(key, "[redacted]");
+    message = message.replace(/\b(?:sk-[A-Za-z0-9_-]{8,}|AIza[A-Za-z0-9_-]{20,})\b/g, "[redacted]").slice(0, 300);
+    return { ok: false, requestSent: true, message: `${descriptor.name} connection failed: ${message}` };
+  }
 }
 
 

@@ -209,7 +209,7 @@ export default function PortfolioPage() {
     <div>
       <PageHeader
         title="Portfolio"
-        description="Local holdings with demo prices — invested amount, P/L, and allocation. No broker connection (by design, v0.1)."
+        description="Local holdings with prices from configured market providers when available. Broker account connections are not supported."
         actions={
           <>
             <MockBadge />

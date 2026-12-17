@@ -195,4 +195,5 @@ export const alphaVantageProvider: MarketDataProvider = {
   },
 
   getFundamentals: fundamentals,
+  getHistory: history,
 };

@@ -1,5 +1,6 @@
 import { getSecret } from "@/lib/database/repos/settings";
 import { envKey } from "@/lib/providers/config";
+import { fetchWithTimeout } from "@/lib/providers/fetch-with-timeout";
 
 export async function testAlphaVantageConnection(): Promise<string> {
   const key = envKey({
@@ -14,7 +15,7 @@ export async function testAlphaVantageConnection(): Promise<string> {
   url.searchParams.set("symbol", "IBM");
   url.searchParams.set("apikey", key);
 
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetchWithTimeout(url, { cache: "no-store" });
   if (!response.ok) throw new Error(`Alpha Vantage returned HTTP ${response.status}.`);
   const data = (await response.json()) as Record<string, unknown>;
   if (data["Error Message"] || data.Note || data.Information) {

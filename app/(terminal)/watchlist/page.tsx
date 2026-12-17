@@ -173,7 +173,7 @@ export default function WatchlistPage() {
             </Button>
           </div>
           <span className="text-2xs text-faint">
-            {data?.items.length ?? 0} tracked · v0.1 demo universe (23 symbols)
+            {data?.items.length ?? 0} tracked · demo universe (23 symbols)
           </span>
           {addError && <span className="text-xs text-negative">{addError}</span>}
         </CardContent>

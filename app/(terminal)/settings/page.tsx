@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -43,6 +43,7 @@ const KIND_LABELS: Record<string, string> = {
   ai: "AI providers",
   "market-data": "Market data providers",
   news: "News providers",
+  search: "Search providers",
 };
 
 function Toggle({
@@ -231,7 +232,16 @@ function ProviderRow({
 /* ------------------------------------------------------------------ page */
 
 export default function SettingsPage() {
-  const [tab, setTab] = useState<"providers" | "storage" | "about">("providers");
+  const [tab, setTab] = useState<"providers" | "startup" | "storage" | "about">("providers");
+  const [startupPage, setStartupPage] = useState<"landing" | "overview">("landing");
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("finsight.start-page");
+      if (saved === "landing" || saved === "overview") setStartupPage(saved);
+    } catch {
+      // Keep the landing page default when browser storage is unavailable.
+    }
+  }, []);
   const providers = useAsyncData<{ providers: ProviderStatus[] }>(
     () => fetchJson("/api/settings/providers"),
     [],
@@ -309,6 +319,7 @@ export default function SettingsPage() {
 
   const tabs = [
     { value: "providers", label: "Providers" },
+    { value: "startup", label: "Startup" },
     { value: "storage", label: "Data & storage" },
     { value: "about", label: "About" },
   ] as const;
@@ -375,7 +386,7 @@ export default function SettingsPage() {
           ) : providers.error ? (
             <ErrorState description={providers.error} onRetry={providers.refetch} />
           ) : (
-            (["ai", "market-data", "news"] as const).map((kind) => {
+            (["ai", "market-data", "news", "search"] as const).map((kind) => {
               const group = (providers.data?.providers ?? []).filter((p) => p.kind === kind);
               if (group.length === 0) return null;
               return (
@@ -384,10 +395,12 @@ export default function SettingsPage() {
                     <CardTitle>{KIND_LABELS[kind]}</CardTitle>
                     <CardDescription>
                       {kind === "ai"
-                        ? "AI-generated financial interpretation is planned; provider adapters are not implemented yet."
+                        ? "Run grounded research with Gemini, AIMLAPI, or BazaarLink. FinSight falls through to the next enabled provider if one fails."
                         : kind === "market-data"
-                          ? "Live quotes via Finnhub and Alpha Vantage; broader fundamentals and filings are still in progress."
-                          : "Live headlines via public RSS feeds and NewsAPI; clustering and richer news intelligence are planned."}
+                          ? "Live quotes through Finnhub and Alpha Vantage; unsupported bulk views remain clearly labeled demo data."
+                          : kind === "news"
+                            ? "Live headlines via public RSS feeds and NewsAPI; unavailable feeds fall back to labeled demo stories."
+                            : "Tavily provides explicit web search on the Search page; local company, news, and page matches always remain available."}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
@@ -415,6 +428,52 @@ export default function SettingsPage() {
       )}
 
       {/* ---------------------------------------------------------- storage */}
+      {tab === "startup" && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Startup page</CardTitle>
+            <CardDescription>
+              Choose the page FinSight opens to when you launch the local app. This preference is saved in this browser.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div role="radiogroup" aria-label="Startup page" className="grid gap-2 sm:grid-cols-2">
+              {([
+                { value: "landing", label: "Landing page", hint: "Product overview, quickstart, and links" },
+                { value: "overview", label: "Overview dashboard", hint: "Market snapshot and daily brief" },
+              ] as const).map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={startupPage === option.value}
+                  onClick={() => {
+                    setStartupPage(option.value);
+                    try {
+                      window.localStorage.setItem("finsight.start-page", option.value);
+                    } catch {
+                      // Keep the current choice for this screen.
+                    }
+                  }}
+                  className={cn(
+                    "rounded-md border px-3.5 py-3 text-left transition-colors",
+                    startupPage === option.value
+                      ? "border-accent-border bg-accent-soft"
+                      : "border-border bg-background hover:border-border-strong",
+                  )}
+                >
+                  <span className="block text-sm font-medium text-foreground">{option.label}</span>
+                  <span className="mt-1 block text-xs text-muted">{option.hint}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-2xs text-faint">
+              FinSight opens the landing route by default. Choose Overview to have that route open the dashboard instead.
+            </p>
+          </CardContent>
+        </Card>
+      )}
+
       {tab === "storage" && (
         <div className="space-y-4">
           <Card>
@@ -517,7 +576,7 @@ export default function SettingsPage() {
             <CardContent>
               <dl className="grid gap-3 sm:grid-cols-2">
                 {[
-                  ["Release", `v${APP_VERSION} — Performance & Reliability`],
+                  ["Release", `v${APP_VERSION} — AI research & provider search`],
                   ["Mode", "Local-first BYOK; live data when configured, with clearly labeled demo fallback"],
                   ["License", "MIT — open source"],
                   ["Stack", "Next.js · React · TypeScript · Tailwind CSS"],
@@ -541,11 +600,10 @@ export default function SettingsPage() {
             <CardContent>
               <ul className="space-y-2 text-xs text-secondary">
                 {[
-                  ["Current", `v${APP_VERSION} — faster provider routing, concurrent supported requests, static landing delivery, and zero artificial mock delays`],
-                  ["Next", "v0.5 — Gemini AI integration, financial interpretation, and sourced answers"],
-                  ["Following", "v0.6 — expanded news intelligence, clustering, and richer daily briefs"],
-                  ["v0.7", "Earnings, company events, and SEC/MCA filings"],
-                  ["v0.8", "Alert evaluation and notifications"],
+                  ["Current", `v${APP_VERSION} — live AI providers, sourced research, and web search`],
+                  ["Next", "v0.6 — expanded news intelligence, clustering, and richer daily briefs"],
+                  ["Following", "v0.7 — earnings, company events, and SEC/MCA filings"],
+                  ["Later", "v0.8 — alert evaluation and notifications"],
                 ].map(([version, item]) => (
                   <li key={version} className="flex gap-3">
                     <span className="mono w-10 shrink-0 text-accent">{version}</span>

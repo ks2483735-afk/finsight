@@ -49,7 +49,7 @@ export async function POST(req: Request) {
     if (!symbol) return fail("Missing symbol.", 400);
     if (!getCompany(symbol)) {
       return fail(
-        `Unknown symbol "${symbol}". v0.1 ships a demo universe of ${"23"} symbols (US + India).`,
+        `Unknown symbol "${symbol}". FinSight supports the 23-symbol demo universe (US + India).`,
         400,
       );
     }

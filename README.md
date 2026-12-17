@@ -12,15 +12,15 @@ Click the animated preview to open the 24-second MP4.
 
 **Latest stable release:** [v0.3.0 — Performance & Reliability](https://github.com/ks2483735-afk/finsight/releases/tag/v0.3.0)
 
-**Next release candidate:** [v0.4.0 — Performance & Reliability](https://github.com/ks2483735-afk/finsight/pull/10)
+**Next release candidate:** v0.5.0 — AI research and provider search
 
 **Live web app:** [https://finsight-psi-gold.vercel.app](https://finsight-psi-gold.vercel.app)
 
-> **Mobile support:** FinSight is currently designed primarily for desktop screens and is **not yet optimized for mobile devices**. Some pages and controls may be difficult to use on smaller screens.
+> **Responsive layout:** FinSight is desktop-first, with a compact mobile navigation drawer and layouts checked at phone, tablet, laptop, and desktop widths.
 
-FinSight is an open-source finance research terminal for exploring market data, news, and company context. Live quotes and headlines use configured providers where supported; unsupported data remains clearly labeled as demo data. AI-generated financial interpretation is still in development.
+FinSight is an open-source finance research terminal for exploring market data, news, and company context. Live quotes and headlines use configured providers where supported; unsupported data remains clearly labeled as demo data. Configure Gemini, AIMLAPI, or BazaarLink to analyze retrieved evidence with source links grounded in the data FinSight collected.
 
-> **Release candidate: v0.4.0 — Performance & Reliability.** This update focuses on faster provider routing, fewer unnecessary upstream calls, concurrent supported requests, shorter provider timeouts, zero artificial delays in local mock fallbacks, and static delivery of the landing page. It does not add AI answers or make the broad demo market universe live. The current stable release remains v0.3.0 until v0.4.0 is published.
+> **Release candidate: v0.5.0 — AI research and provider search.** Gemini, AIMLAPI, and BazaarLink now analyze retrieved evidence with citations constrained to source URLs. Tavily powers submitted web searches. Market and news adapters are tested through live request paths; unsupported bulk market views remain labeled demo data. The latest stable GitHub release remains v0.3.0 until v0.5.0 is published.
 
 ---
 
@@ -38,34 +38,38 @@ FinSight is an open-source finance research terminal for exploring market data, 
 
 ## Performance notes
 
-FinSight prioritizes honest data and predictable provider behavior over pretending every screen is live. The current adapters do not provide a single bulk endpoint for the entire demo universe, so the broad market table and movers remain mock/demo data. Individual company quote lookups and supported indices can use configured live providers. See the v0.4.0 release-candidate notes below.
+FinSight prioritizes honest data and predictable provider behavior. The current adapters do not provide a single bulk endpoint for the entire demo universe, so the broad market table and movers remain mock/demo data. Individual company quotes, supported indices, fundamentals, and history use configured live providers where available.
 
-## What works today (v0.4.0 release candidate)
+## What works today (v0.5.0 release candidate)
 
 | Area | State |
 | --- | --- |
 | Landing page + terminal shell (sidebar, header, global search) | ✅ |
 | Dark financial-terminal design system (tokens, components, states) | ✅ |
 | Overview dashboard (indices, brief, stories, focus, watchlist, movers) | ✅ |
-| Research pipeline UI (steps → evidence → observations → AI status) | ✅ |
+| Research pipeline (evidence → deterministic observations → AI interpretation) | ✅ |
+| Search page (terminal results + explicit web search) | ✅ Tavily BYOK; local results work without a key |
+| Startup page preference | ✅ Landing page or Overview dashboard |
 | Markets / Companies / News / Screener pages | ✅ |
 | Watchlist, Portfolio, Alerts — CRUD backed by local SQLite | ✅ |
 | Calculators (SIP, Lumpsum, CAGR, Compound, EMI, Dividend) | ✅ deterministic |
 | BYOK Settings (store keys, enable/disable, honest connection tests) | ✅ |
 | Provider architecture (interfaces, registry, fallback chain, TTL cache and request deduplication) | ✅ |
-| Performance improvements (bounded provider calls, supported concurrency, instant mock fallbacks, static landing page) | ✅ v0.4.0 |
+| Performance improvements (bounded provider calls, supported concurrency, instant mock fallbacks, static landing page) | ✅ |
 | Finnhub live market-data adapter | ✅ |
 | Alpha Vantage live market-data adapter | ✅ |
 | Public RSS news adapter (no API key required) | ✅ |
 | NewsAPI adapter | ✅ available; requires a NewsAPI key |
-| Google Gemini adapter | ⏳ Planned — not implemented |
-| AI answers / citations | ⏳ Planned — not implemented |
+| Google Gemini adapter | ✅ live; requires a Gemini API key |
+| AIMLAPI adapter | ✅ live; requires an AIMLAPI key |
+| BazaarLink adapter | ✅ live; requires a BazaarLink API key |
+| AI answers / source links | ✅ grounded in retrieved evidence and verified source URLs |
 | Earnings/events and SEC/MCA filings ingestion | ⏳ v0.7 |
 | Alert evaluation & notifications | ⏳ v0.8 |
 
 ## Pinokio
 
-FinSight includes a Pinokio launcher for one-click local installation and startup. Pinokio can install the Node dependencies, launch the local Next.js server, open the Web UI, update dependencies, and reset generated build artifacts. The launcher does not include or request any API keys; FinSight remains BYOK.
+FinSight includes a Pinokio launcher for one-click local installation and startup. Pinokio can install the Node dependencies, launch the local Next.js server, open the landing page or your selected startup page, update dependencies, and reset generated build artifacts. The launcher does not include or request any API keys; FinSight remains BYOK.
 
 After cloning the repository into Pinokio, use **Install** and then **Start**. Pinokio apps can also be installed directly from a public GitHub repository URL; verified apps are separately listed in Pinokio's Discover catalog.
 
@@ -107,16 +111,17 @@ Keys can also be added later at **Settings → Providers**. They are stored serv
 
 | Provider | Kind | Adapter | Status |
 | --- | --- | --- | --- |
-| Google Gemini | AI | descriptor only | ⏳ planned |
-| AIMLAPI | AI | descriptor only | ⏳ planned |
-| BazaarLink | AI | descriptor only | ⏳ planned |
-| Alpha Vantage | Market data | live | ✅ v0.2 |
-| Finnhub | Market data | live | ✅ v0.2 |
+| Google Gemini | AI | live Gemini API | ✅ with key |
+| AIMLAPI | AI | OpenAI-compatible chat completions | ✅ with key |
+| BazaarLink | AI | OpenAI-compatible chat completions | ✅ with key |
+| Alpha Vantage | Market data | live | ✅ |
+| Finnhub | Market data | live | ✅ |
 | NewsAPI | News | live | ✅ available with key |
 | Public RSS feeds | News | live | ✅ no key required |
+| Tavily Search | Search | live web search | ✅ with key; requested only on full search |
 | FinSight mock adapter | Market data + news | mock/demo | ✅ fallback mode |
 
-**Connection tests are honest.** If a provider has no configured key, FinSight reports that no request was sent. For implemented live adapters, the test makes a real provider request and reports the provider's response or error.
+**Connection tests are honest.** If a provider has no configured key, FinSight reports that no request was sent. With a key configured, the test makes a small authenticated request and confirms a usable response; AI tests may incur a small provider usage charge. Disabled providers are skipped by routing. If an AI request fails, FinSight tries the next enabled, configured AI provider.
 
 ## Architecture
 
@@ -139,16 +144,22 @@ Design rules enforced in code:
 - The frontend **never** imports a concrete provider — only services and types.
 - Every payload carries a `DataSourceInfo { providerId, label, isMock, degraded }`, which the UI renders as a `MOCK DATA` or provider badge.
 - Fallback chain: preferred live provider → next live provider → demo data → clear "unavailable" message. Never a fabricated result.
-- AI results are gated on `descriptor.adapterImplemented` — until the AI adapter ships, FinSight reports that it is unavailable instead of inventing answers.
+- AI requests pass through the same provider registry and server-side key handling as market/news requests. Model output is kept separate from retrieved evidence; citations are accepted only when they match source URLs returned by the news provider.
 
 ## Configuration
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `FINSIGHT_DB_PATH` | Local SQLite database path | `./data/finsight.db` |
-| `GEMINI_API_KEY` | Planned AI integration | — |
-| `AIMLAPI_API_KEY` / `AIMLAPI_BASE_URL` | Planned AI integration | — |
-| `BAZAARLINK_API_KEY` / `BAZAARLINK_BASE_URL` | Planned AI integration | — |
+| `GEMINI_API_KEY` | Google Gemini | — |
+| `GEMINI_MODEL` | Gemini model | `gemini-2.5-flash` |
+| `AIMLAPI_API_KEY` | AIMLAPI | — |
+| `AIMLAPI_BASE_URL` | AIMLAPI API endpoint | `https://api.aimlapi.com/v1` |
+| `AIMLAPI_MODEL` | AIMLAPI model | `google/gemini-2.5-flash` |
+| `BAZAARLINK_API_KEY` | BazaarLink | — |
+| `BAZAARLINK_BASE_URL` | BazaarLink API endpoint | `https://api.bazaarlink.ai/v1` |
+| `BAZAARLINK_MODEL` | BazaarLink model | `google/gemini-2.5-flash` |
+| `TAVILY_API_KEY` | Tavily web search | — |
 | `ALPHA_VANTAGE_API_KEY` | Live market data | — |
 | `FINNHUB_API_KEY` | Live market data | — |
 | `NEWSAPI_API_KEY` | NewsAPI | — |
@@ -216,11 +227,11 @@ See [CHANGELOG.md](CHANGELOG.md) for the release-by-release change log.
 
 ```bash
 npm run typecheck        # tsc --noEmit
-npm run smoke            # headless-browser UI sweep (Playwright, dev-only)
+npm run test:providers   # provider contracts, fallback routing, and UI smoke against mocked upstream APIs
 npm run build            # production build check
 ```
 
-The smoke suite loads routes, checks key UI states, search/research navigation, SQLite CRUD round-trips, calculator math, BYOK save/test/clear flows, and responsive viewports.
+The provider check starts an isolated local server with mocked upstream APIs and a temporary SQLite database, exercises every adapter and fallback route, then runs the headless-browser UI sweep. It does not call paid provider APIs or alter your saved app data.
 
 ## UI states
 
@@ -242,7 +253,6 @@ Run FinSight on your own computer to use personal data and save provider keys. D
 
 ## Roadmap
 
-- **v0.5** — Gemini AI integration, financial interpretation, and sourced answers
 - **v0.6** — Expanded news intelligence, clustering, and richer daily briefs
 - **v0.7** — Earnings, company events, and SEC/MCA filings
 - **v0.8** — Alert evaluation and notifications
